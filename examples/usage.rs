@@ -32,7 +32,7 @@ async fn main() -> Result<()> {
         .first()
         .ok_or_else(|| anyhow::anyhow!("No sites found"))?;
 
-    let start_date = jiff::Zoned::now()
+    let start_date = jiff::ZonedDateTime::now()
         .round(jiff::Unit::Day)?
         .date()
         .saturating_sub(7_i8.days());
