@@ -31,7 +31,7 @@ fn amber_client() -> Amber {
 /// usage), but need something in the recent past to ensure data is available.
 #[fixture]
 fn seven_days_ago() -> jiff::civil::Date {
-    jiff::Zoned::now()
+    jiff::ZonedDateTime::now()
         .round(jiff::Unit::Day)
         .expect("Failed to get today's date")
         .date()
