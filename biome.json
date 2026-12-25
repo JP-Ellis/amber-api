@@ -1,5 +1,8 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": {
+    "includes": ["**", "!**/*.md"]
+  },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
@@ -9,13 +12,5 @@
   },
   "formatter": {
     "useEditorconfig": true
-  },
-  "markdown": {
-    "formatter": {
-      "enabled": false
-    },
-    "linter": {
-      "enabled": false
-    }
   }
 }
