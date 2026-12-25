@@ -48,7 +48,7 @@ components:
           description: Identifier of the channel
           example: E1
         type:
-          $ref: '#/components/schemas/ChannelType'
+          $ref: "#/components/schemas/ChannelType"
         tariff:
           type: string
           description: The tariff code of the channel
@@ -85,33 +85,35 @@ components:
         nmi:
           type: string
           description: National Metering Identifier (NMI) for the site
-          example: '3052282872'
+          example: "3052282872"
           minLength: 10
           maxLength: 11
         channels:
           type: array
           description: List of channels that are readable from your meter
           items:
-            $ref: '#/components/schemas/Channel'
+            $ref: "#/components/schemas/Channel"
         network:
           type: string
           description: The name of the site's network
           example: Jemena
         status:
-          $ref: '#/components/schemas/SiteStatus'
+          $ref: "#/components/schemas/SiteStatus"
         activeFrom:
           type: string
           format: date
-          description: Date the site became active. This date will be in the future for pending sites.
+          description:
+            Date the site became active. This date will be in the future for pending sites.
             It may also be undefined, though if it is, contact [info@amber.com.au](mailto:info@amber.com.au)
             - there may be an issue with your address. Formatted as a ISO 8601 date when present.
-          example: '2022-01-01'
+          example: "2022-01-01"
         closedOn:
           type: string
           format: date
-          description: Date the site closed. Undefined if the site is pending or active. Formatted as
+          description:
+            Date the site closed. Undefined if the site is pending or active. Formatted as
             a ISO 8601 date when present.
-          example: '2022-05-01'
+          example: "2022-05-01"
         intervalLength:
           type: number
           description: Length of interval that you will be billed on. 5 or 30 minutes.
@@ -122,7 +124,8 @@ components:
           example: 30
     SpikeStatus:
       type: string
-      description: Indicates whether this interval will potentially spike, or is currently in a spike
+      description:
+        Indicates whether this interval will potentially spike, or is currently in a spike
         state
       enum:
         - none
@@ -130,9 +133,10 @@ components:
         - spike
     PriceDescriptor:
       type: string
-      description: 'Describes the current price. Gives you an indication of how cheap the price is in
+      description:
+        "Describes the current price. Gives you an indication of how cheap the price is in
         relation to the average VMO and DMO. Note: Negative is no longer used. It has been replaced with
-        extremelyLow.'
+        extremelyLow."
       enum:
         - negative
         - extremelyLow
@@ -143,7 +147,8 @@ components:
         - spike
     RenewableDescriptor:
       type: string
-      description: Describes the state of renewables. Gives you an indication of how green power is right
+      description:
+        Describes the state of renewables. Gives you an indication of how green power is right
         now
       enum:
         - best
@@ -161,7 +166,8 @@ components:
       example: general
     Range:
       type: object
-      description: When prices are particularly volatile, the API may return a range of NEM spot prices
+      description:
+        When prices are particularly volatile, the API may return a range of NEM spot prices
         (c/kWh) that are possible.
       required:
         - min
@@ -175,7 +181,8 @@ components:
           description: Estimated maximum price (c/kWh)
     AdvancedPrice:
       type: object
-      description: Amber has created an advanced forecast system, that represents our confidence in the
+      description:
+        Amber has created an advanced forecast system, that represents our confidence in the
         AEMO forecast. The range indicates where we think the price will land for a given interval.
       required:
         - low
@@ -184,17 +191,20 @@ components:
       properties:
         low:
           type: number
-          description: The lower bound of our prediction band. Price includes network and market fees.
+          description:
+            The lower bound of our prediction band. Price includes network and market fees.
             (c/kWh).
           example: 1
         predicted:
           type: number
-          description: The predicted price. Use this if you need a single number to forecast against.
+          description:
+            The predicted price. Use this if you need a single number to forecast against.
             Price includes network and market fees. (c/kWh).
           example: 3
         high:
           type: number
-          description: The upper bound of our prediction band. Price includes network and market fees.
+          description:
+            The upper bound of our prediction band. Price includes network and market fees.
             (c/kWh).
           example: 10
     TariffInformation:
@@ -208,7 +218,8 @@ components:
             - shoulder
             - solarSponge
             - peak
-          description: The Time of Use period that is currently active. Only available if the site in
+          description:
+            The Time of Use period that is currently active. Only available if the site in
             on a time of use tariff
         season:
           type: string
@@ -223,7 +234,8 @@ components:
             - weekend
             - weekendHoliday
             - weekday
-          description: The Time of Use season that is currently active. Only available if the site in
+          description:
+            The Time of Use season that is currently active. Only available if the site in
             on a time of use tariff
         block:
           type: number
@@ -232,7 +244,8 @@ components:
           description: The block that is currently active. Only available in the site in on a block tariff
         demandWindow:
           type: boolean
-          description: Is this interval currently in the demand window? Only available if the site in
+          description:
+            Is this interval currently in the demand window? Only available if the site in
             on a demand tariff
     BaseInterval:
       type: object
@@ -262,7 +275,8 @@ components:
             - 30
         spotPerKwh:
           type: number
-          description: NEM spot price (c/kWh). This is the price generators get paid to generate electricity,
+          description:
+            NEM spot price (c/kWh). This is the price generators get paid to generate electricity,
             and what drives the variable component of your perKwh price - includes GST
           example: 6.12
         perKwh:
@@ -271,44 +285,46 @@ components:
           example: 24.33
         date:
           type: string
-          description: Date the interval belongs to (in NEM time). This may be different to the date component
+          description:
+            Date the interval belongs to (in NEM time). This may be different to the date component
             of nemTime, as the last interval of the day ends at 12:00 the following day. Formatted as
             a ISO 8601 date
-          example: '2021-05-05'
+          example: "2021-05-05"
           format: date
         nemTime:
           type: string
-          description: The interval's NEM time. This represents the time at the end of the interval UTC+10.
+          description:
+            The interval's NEM time. This represents the time at the end of the interval UTC+10.
             Formatted as a ISO 8601 time
-          example: '2021-05-06T12:30:00+10:00'
+          example: "2021-05-06T12:30:00+10:00"
           format: date-time
         startTime:
           type: string
           description: Start time of the interval in UTC. Formatted as a ISO 8601 time
-          example: '2021-05-05T02:00:01Z'
+          example: "2021-05-05T02:00:01Z"
           format: date-time
         endTime:
           type: string
           description: End time of the interval in UTC. Formatted as a ISO 8601 time
-          example: '2021-05-05T02:30:00Z'
+          example: "2021-05-05T02:30:00Z"
           format: date-time
         renewables:
           type: number
           description: Percentage of renewables in the grid
           example: 45
         channelType:
-          $ref: '#/components/schemas/ChannelType'
+          $ref: "#/components/schemas/ChannelType"
         tariffInformation:
           nullable: true
           allOf:
-            - $ref: '#/components/schemas/TariffInformation'
+            - $ref: "#/components/schemas/TariffInformation"
         spikeStatus:
-          $ref: '#/components/schemas/SpikeStatus'
+          $ref: "#/components/schemas/SpikeStatus"
         descriptor:
-          $ref: '#/components/schemas/PriceDescriptor'
+          $ref: "#/components/schemas/PriceDescriptor"
     ActualInterval:
       allOf:
-        - $ref: '#/components/schemas/BaseInterval'
+        - $ref: "#/components/schemas/BaseInterval"
         - type: object
           properties:
             type:
@@ -320,9 +336,10 @@ components:
             - type
     ForecastInterval:
       allOf:
-        - $ref: '#/components/schemas/BaseInterval'
+        - $ref: "#/components/schemas/BaseInterval"
         - type: object
-          description: Returns a forecasted price based on AEMO modelling. This is what AEMO thinks the
+          description:
+            Returns a forecasted price based on AEMO modelling. This is what AEMO thinks the
             price will be during the interval.
           properties:
             type:
@@ -332,17 +349,18 @@ components:
                 - ForecastInterval
             range:
               nullable: true
-              $ref: '#/components/schemas/Range'
+              $ref: "#/components/schemas/Range"
             advancedPrice:
               nullable: true
-              $ref: '#/components/schemas/AdvancedPrice'
+              $ref: "#/components/schemas/AdvancedPrice"
           required:
             - type
     CurrentInterval:
       allOf:
-        - $ref: '#/components/schemas/BaseInterval'
+        - $ref: "#/components/schemas/BaseInterval"
         - type: object
-          description: Returns the current interval's forecasted price comprised of the weighted average
+          description:
+            Returns the current interval's forecasted price comprised of the weighted average
             of 5-minute actual prices and 5-minute forecast prices. In the last 5-minutes of the interval,
             the price represents the final price for that interval.
           required:
@@ -356,22 +374,23 @@ components:
                 - CurrentInterval
             range:
               nullable: true
-              $ref: '#/components/schemas/Range'
+              $ref: "#/components/schemas/Range"
             estimate:
               type: boolean
-              description: Shows true the current price is an estimate. Shows false is the price has been
+              description:
+                Shows true the current price is an estimate. Shows false is the price has been
                 locked in.
             advancedPrice:
               nullable: true
-              $ref: '#/components/schemas/AdvancedPrice'
+              $ref: "#/components/schemas/AdvancedPrice"
     Interval:
       oneOf:
-        - $ref: '#/components/schemas/ActualInterval'
-        - $ref: '#/components/schemas/CurrentInterval'
-        - $ref: '#/components/schemas/ForecastInterval'
+        - $ref: "#/components/schemas/ActualInterval"
+        - $ref: "#/components/schemas/CurrentInterval"
+        - $ref: "#/components/schemas/ForecastInterval"
     Usage:
       allOf:
-        - $ref: '#/components/schemas/BaseInterval'
+        - $ref: "#/components/schemas/BaseInterval"
         - type: object
           required:
             - type
@@ -397,12 +416,14 @@ components:
               enum:
                 - estimated
                 - billable
-              description: If the metering company has had trouble contacting your meter, they may make
+              description:
+                If the metering company has had trouble contacting your meter, they may make
                 an estimate of your usage for that period. Billable data is data that will appear on your
                 bill.
             cost:
               type: number
-              description: The total cost of your consumption or generation for this period - includes
+              description:
+                The total cost of your consumption or generation for this period - includes
                 GST
     BaseRenewable:
       type: object
@@ -428,36 +449,38 @@ components:
             - 30
         date:
           type: string
-          description: Date the interval belongs to (in NEM time). This may be different to the date component
+          description:
+            Date the interval belongs to (in NEM time). This may be different to the date component
             of nemTime, as the last interval of the day ends at 12:00 the following day. Formatted as
             a ISO 8601 date
-          example: '2021-05-05'
+          example: "2021-05-05"
           format: date
         nemTime:
           type: string
-          description: The interval's NEM time. This represents the time at the end of the interval UTC+10.
+          description:
+            The interval's NEM time. This represents the time at the end of the interval UTC+10.
             Formatted as a ISO 8601 time
-          example: '2021-05-06T12:30:00+10:00'
+          example: "2021-05-06T12:30:00+10:00"
           format: date-time
         startTime:
           type: string
           description: Start time of the interval in UTC. Formatted as a ISO 8601 time
-          example: '2021-05-05T02:00:01Z'
+          example: "2021-05-05T02:00:01Z"
           format: date-time
         endTime:
           type: string
           description: End time of the interval in UTC. Formatted as a ISO 8601 time
-          example: '2021-05-05T02:30:00Z'
+          example: "2021-05-05T02:30:00Z"
           format: date-time
         renewables:
           type: number
           description: Percentage of renewables in the grid
           example: 45
         descriptor:
-          $ref: '#/components/schemas/RenewableDescriptor'
+          $ref: "#/components/schemas/RenewableDescriptor"
     ActualRenewable:
       allOf:
-        - $ref: '#/components/schemas/BaseRenewable'
+        - $ref: "#/components/schemas/BaseRenewable"
         - properties:
             type:
               type: string
@@ -466,7 +489,7 @@ components:
             - type
     ForecastRenewable:
       allOf:
-        - $ref: '#/components/schemas/BaseRenewable'
+        - $ref: "#/components/schemas/BaseRenewable"
         - properties:
             type:
               type: string
@@ -475,7 +498,7 @@ components:
             - type
     CurrentRenewable:
       allOf:
-        - $ref: '#/components/schemas/BaseRenewable'
+        - $ref: "#/components/schemas/BaseRenewable"
         - properties:
             type:
               type: string
@@ -484,9 +507,9 @@ components:
             - type
     Renewable:
       oneOf:
-        - $ref: '#/components/schemas/ActualRenewable'
-        - $ref: '#/components/schemas/CurrentRenewable'
-        - $ref: '#/components/schemas/ForecastRenewable'
+        - $ref: "#/components/schemas/ActualRenewable"
+        - $ref: "#/components/schemas/CurrentRenewable"
+        - $ref: "#/components/schemas/ForecastRenewable"
   headers:
     RateLimit-Limit:
       schema:
@@ -503,7 +526,8 @@ components:
     RateLimit-Policy:
       schema:
         type: string
-      description: The rate limit policy.<br>See <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/"
+      description:
+        The rate limit policy.<br>See <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/"
         target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/</a>
   responses:
     UnauthorizedError:
@@ -521,7 +545,7 @@ paths:
       security: []
       parameters:
         - name: state
-          description: 'State you would like the renewables for. Valid states: nsw, sa, qld, vic'
+          description: "State you would like the renewables for. Valid states: nsw, sa, qld, vic"
           in: path
           required: true
           schema:
@@ -533,18 +557,19 @@ paths:
           required: false
           schema:
             type: integer
-          example: '48'
+          example: "48"
         - name: previous
           description: Return the _previous_ number of actual intervals.
           in: query
           required: false
           schema:
             type: integer
-          example: '48'
+          example: "48"
         - name: resolution
           in: query
-          description: 'Specify the required interval duration resolution. Valid options: 5, 30. Default:
-            30'
+          description:
+            "Specify the required interval duration resolution. Valid options: 5, 30. Default:
+            30"
           required: false
           schema:
             type: integer
@@ -553,28 +578,28 @@ paths:
               - 30
             default: 30
       responses:
-        '200':
+        "200":
           description: The current percentage of renewables in the grid.
           headers:
             RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
+              $ref: "#/components/headers/RateLimit-Limit"
             RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
+              $ref: "#/components/headers/RateLimit-Remaining"
             RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+              $ref: "#/components/headers/RateLimit-Reset"
             RateLimit-Policy:
-              $ref: '#/components/headers/RateLimit-Policy'
+              $ref: "#/components/headers/RateLimit-Policy"
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Renewable'
-        '400':
+                  $ref: "#/components/schemas/Renewable"
+        "400":
           description: Bad request
-        '404':
+        "404":
           description: State not found
-        '500':
+        "500":
           description: Internal Server Error
   /sites:
     get:
@@ -586,26 +611,26 @@ paths:
         - apiKey: []
       parameters: []
       responses:
-        '200':
+        "200":
           description: A list of sites.
           headers:
             RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
+              $ref: "#/components/headers/RateLimit-Limit"
             RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
+              $ref: "#/components/headers/RateLimit-Remaining"
             RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+              $ref: "#/components/headers/RateLimit-Reset"
             RateLimit-Policy:
-              $ref: '#/components/headers/RateLimit-Policy'
+              $ref: "#/components/headers/RateLimit-Policy"
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Site'
-        '401':
+                  $ref: "#/components/schemas/Site"
+        "401":
           description: API key is missing or invalid
-        '500':
+        "500":
           description: Internal Server Error
   /sites/{siteId}/prices:
     get:
@@ -625,26 +650,29 @@ paths:
             type: string
         - name: startDate
           in: query
-          description: Return all prices for each interval on and after this day. Defaults to today. The
+          description:
+            Return all prices for each interval on and after this day. Defaults to today. The
             difference between `startDate` and `endDate` must not exceed 7 days.
-          example: '2021-05-05'
+          example: "2021-05-05"
           required: false
           schema:
             type: string
             format: date
         - name: endDate
           in: query
-          description: Return all prices for each interval on and before this day. Defaults to today.
+          description:
+            Return all prices for each interval on and before this day. Defaults to today.
             The difference between `startDate` and `endDate` must not exceed 7 days.
-          example: '2021-05-05'
+          example: "2021-05-05"
           required: false
           schema:
             type: string
             format: date
         - name: resolution
           in: query
-          description: 'Specify the required interval duration resolution. Valid options: 5, 30. Default:
-            Your billing interval length.'
+          description:
+            "Specify the required interval duration resolution. Valid options: 5, 30. Default:
+            Your billing interval length."
           required: false
           schema:
             type: integer
@@ -652,34 +680,35 @@ paths:
               - 5
               - 30
       responses:
-        '200':
-          description: 'A list of priced intervals<br><br>Return Order: General > Controlled Load > Feed
+        "200":
+          description:
+            "A list of priced intervals<br><br>Return Order: General > Controlled Load > Feed
             In.<br><br>**NOTE**: If a channel is added or removed the index offset will change. It is
-            best to filter or group the array by channel type.'
+            best to filter or group the array by channel type."
           headers:
             RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
+              $ref: "#/components/headers/RateLimit-Limit"
             RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
+              $ref: "#/components/headers/RateLimit-Remaining"
             RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+              $ref: "#/components/headers/RateLimit-Reset"
             RateLimit-Policy:
-              $ref: '#/components/headers/RateLimit-Policy'
+              $ref: "#/components/headers/RateLimit-Policy"
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Interval'
-        '400':
+                  $ref: "#/components/schemas/Interval"
+        "400":
           description: Bad request
-        '401':
+        "401":
           description: API key is missing or invalid
-        '404':
+        "404":
           description: Site not found
-        '422':
+        "422":
           description: Requested date range is greater than 7 days
-        '500':
+        "500":
           description: Internal Server Error
   /sites/{siteId}/prices/current:
     get:
@@ -698,7 +727,8 @@ paths:
           schema:
             type: string
         - name: next
-          description: Return the _next_ number of forecast intervals. The total number of intervals requested
+          description:
+            Return the _next_ number of forecast intervals. The total number of intervals requested
             must not exceed 2048.
           in: query
           example: 48
@@ -706,7 +736,8 @@ paths:
           schema:
             type: integer
         - name: previous
-          description: Return the _previous_ number of actual intervals. The total number of intervals
+          description:
+            Return the _previous_ number of actual intervals. The total number of intervals
             requested must not exceed 2048.
           in: query
           example: 48
@@ -715,8 +746,9 @@ paths:
             type: integer
         - name: resolution
           in: query
-          description: 'Specify the required interval duration resolution. Valid options: 5, 30. Default:
-            Your billing interval length.'
+          description:
+            "Specify the required interval duration resolution. Valid options: 5, 30. Default:
+            Your billing interval length."
           required: false
           schema:
             type: integer
@@ -724,40 +756,42 @@ paths:
               - 5
               - 30
       responses:
-        '200':
-          description: 'The current price on all channels.<br><br>Return Order: General > Controlled Load
+        "200":
+          description:
+            "The current price on all channels.<br><br>Return Order: General > Controlled Load
             > Feed In.<br><br>**NOTE**: If a channel is added or removed the index offset will change.
-            It is best to filter or group the array by channel type.'
+            It is best to filter or group the array by channel type."
           headers:
             RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
+              $ref: "#/components/headers/RateLimit-Limit"
             RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
+              $ref: "#/components/headers/RateLimit-Remaining"
             RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+              $ref: "#/components/headers/RateLimit-Reset"
             RateLimit-Policy:
-              $ref: '#/components/headers/RateLimit-Policy'
+              $ref: "#/components/headers/RateLimit-Policy"
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Interval'
-        '400':
+                  $ref: "#/components/schemas/Interval"
+        "400":
           description: Bad request
-        '401':
+        "401":
           description: API key is missing or invalid
-        '404':
+        "404":
           description: Site not found
-        '422':
+        "422":
           description: Requested number of intervals is greater than 2048
-        '500':
+        "500":
           description: Internal Server Error
   /sites/{siteId}/usage:
     get:
       tags:
         - Amber
-      description: Returns all usage data between the start and end dates. The API can only return 90-days
+      description:
+        Returns all usage data between the start and end dates. The API can only return 90-days
         worth of data.
       operationId: getUsage
       security:
@@ -772,25 +806,28 @@ paths:
             type: string
         - name: startDate
           in: query
-          description: Return all usage for each interval on and after this day. The difference between
+          description:
+            Return all usage for each interval on and after this day. The difference between
             `startDate` and `endDate` must not exceed 7 days.
-          example: '2021-05-05'
+          example: "2021-05-05"
           required: true
           schema:
             type: string
             format: date
         - name: endDate
           in: query
-          description: Return all usage for each interval on and before this day. The difference between
+          description:
+            Return all usage for each interval on and before this day. The difference between
             `startDate` and `endDate` must not exceed 7 days.
-          example: '2021-05-05'
+          example: "2021-05-05"
           required: true
           schema:
             type: string
             format: date
         - name: resolution
           in: query
-          description: Deprecated. Usage will always be returned in your billing interval length. If you
+          description:
+            Deprecated. Usage will always be returned in your billing interval length. If you
             supply this parameter, it will be ignored.
           required: false
           deprecated: true
@@ -799,32 +836,33 @@ paths:
             enum:
               - 30
       responses:
-        '200':
-          description: 'Usage for the requested period.<br><br>Return Order: General > Controlled Load
+        "200":
+          description:
+            "Usage for the requested period.<br><br>Return Order: General > Controlled Load
             > Feed In.<br><br>**NOTE**: If a channel is added or removed the index offset will change.
-            It is best to filter or group the array by channel type.'
+            It is best to filter or group the array by channel type."
           headers:
             RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
+              $ref: "#/components/headers/RateLimit-Limit"
             RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
+              $ref: "#/components/headers/RateLimit-Remaining"
             RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
+              $ref: "#/components/headers/RateLimit-Reset"
             RateLimit-Policy:
-              $ref: '#/components/headers/RateLimit-Policy'
+              $ref: "#/components/headers/RateLimit-Policy"
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Usage'
-        '400':
+                  $ref: "#/components/schemas/Usage"
+        "400":
           description: Bad request
-        '401':
+        "401":
           description: API key is missing or invalid
-        '404':
+        "404":
           description: Site not found
-        '422':
+        "422":
           description: Requested date range is greater than 7 days
-        '500':
+        "500":
           description: Internal Server Error
