@@ -22,22 +22,16 @@ hooks = [
   { id = "check-xml" },
 ]
 
-# YAML formatting
-[[repos]]
-repo  = "https://github.com/lyz-code/yamlfix/"
-rev   = "1.19.1"
-hooks = [{ id = "yamlfix", args = ["--config-file=.yamlfix.toml"] }]
-
 # JSON5 validation
 [[repos]]
 repo  = "https://gitlab.com/bmares/check-json5"
 rev   = "v1.0.1"
 hooks = [{ id = "check-json5" }]
 
-# JavaScript/TypeScript formatting
+# JavaScript/TypeScript/JSON/YAML formatting
 [[repos]]
 repo  = "https://github.com/biomejs/pre-commit"
-rev   = "v2.4.12"
+rev   = "v2.6.12"
 hooks = [{ id = "biome-check" }]
 
 # TOML formatting
