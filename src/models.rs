@@ -297,7 +297,10 @@ impl fmt::Display for SpikeStatus {
 #[non_exhaustive]
 pub enum PriceDescriptor {
     /// Negative pricing (deprecated - replaced with `ExtremelyLow`).
-    #[deprecated(note = "Negative pricing is no longer used. Use `ExtremelyLow` instead.")]
+    #[deprecated(
+        since = "1.0.0",
+        note = "Negative pricing is no longer used. Use `ExtremelyLow` instead."
+    )]
     Negative,
     /// Extremely low pricing - significant cost savings opportunity.
     ExtremelyLow,
@@ -694,7 +697,7 @@ impl Interval {
     /// Returns `true` if the interval is [`ActualInterval`].
     ///
     /// [`ActualInterval`]: Interval::ActualInterval
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     #[inline]
     pub fn is_actual_interval(&self) -> bool {
         matches!(self, Self::ActualInterval(..))
@@ -703,7 +706,7 @@ impl Interval {
     /// Returns `true` if the interval is [`ForecastInterval`].
     ///
     /// [`ForecastInterval`]: Interval::ForecastInterval
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     #[inline]
     pub fn is_forecast_interval(&self) -> bool {
         matches!(self, Self::ForecastInterval(..))
@@ -713,7 +716,7 @@ impl Interval {
     ///
     /// [`CurrentInterval`]: Interval::CurrentInterval
     #[inline]
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     pub fn is_current_interval(&self) -> bool {
         matches!(self, Self::CurrentInterval(..))
     }
@@ -722,7 +725,7 @@ impl Interval {
     ///
     /// [`ActualInterval`]: Interval::ActualInterval
     #[inline]
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     pub fn as_actual_interval(&self) -> Option<&ActualInterval> {
         if let Self::ActualInterval(v) = self {
             Some(v)
@@ -735,7 +738,7 @@ impl Interval {
     ///
     /// [`ForecastInterval`]: Interval::ForecastInterval
     #[inline]
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     pub fn as_forecast_interval(&self) -> Option<&ForecastInterval> {
         if let Self::ForecastInterval(v) = self {
             Some(v)
@@ -748,7 +751,7 @@ impl Interval {
     ///
     /// [`CurrentInterval`]: Interval::CurrentInterval
     #[inline]
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     pub fn as_current_interval(&self) -> Option<&CurrentInterval> {
         if let Self::CurrentInterval(v) = self {
             Some(v)
@@ -759,7 +762,7 @@ impl Interval {
 
     /// Returns the base interval if it exists.
     #[inline]
-    #[must_use]
+    #[must_use = "this only borrows the base interval and has no side effects"]
     pub fn as_base_interval(&self) -> Option<&BaseInterval> {
         match self {
             Interval::ActualInterval(actual) => Some(&actual.base),
@@ -938,7 +941,7 @@ impl Renewable {
     /// Returns `true` if the renewable is [`ActualRenewable`].
     ///
     /// [`ActualRenewable`]: Renewable::ActualRenewable
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     #[inline]
     pub fn is_actual_renewable(&self) -> bool {
         matches!(self, Self::ActualRenewable(..))
@@ -947,7 +950,7 @@ impl Renewable {
     /// Returns `true` if the renewable is [`ForecastRenewable`].
     ///
     /// [`ForecastRenewable`]: Renewable::ForecastRenewable
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     #[inline]
     pub fn is_forecast_renewable(&self) -> bool {
         matches!(self, Self::ForecastRenewable(..))
@@ -956,7 +959,7 @@ impl Renewable {
     /// Returns `true` if the renewable is [`CurrentRenewable`].
     ///
     /// [`CurrentRenewable`]: Renewable::CurrentRenewable
-    #[must_use]
+    #[must_use = "this only checks the variant and has no side effects"]
     #[inline]
     pub fn is_current_renewable(&self) -> bool {
         matches!(self, Self::CurrentRenewable(..))
@@ -965,7 +968,7 @@ impl Renewable {
     /// Return a reference to the [`ActualRenewable`] variant if it exists.
     ///
     /// [`ActualRenewable`]: Renewable::ActualRenewable
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     #[inline]
     pub fn as_actual_renewable(&self) -> Option<&ActualRenewable> {
         if let Self::ActualRenewable(v) = self {
@@ -978,7 +981,7 @@ impl Renewable {
     /// Return a reference to the [`ForecastRenewable`] variant if it exists.
     ///
     /// [`ForecastRenewable`]: Renewable::ForecastRenewable
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     #[inline]
     pub fn as_forecast_renewable(&self) -> Option<&ForecastRenewable> {
         if let Self::ForecastRenewable(v) = self {
@@ -991,7 +994,7 @@ impl Renewable {
     /// Return a reference to the [`CurrentRenewable`] variant if it exists.
     ///
     /// [`CurrentRenewable`]: Renewable::CurrentRenewable
-    #[must_use]
+    #[must_use = "this only borrows the inner value and has no side effects"]
     #[inline]
     pub fn as_current_renewable(&self) -> Option<&CurrentRenewable> {
         if let Self::CurrentRenewable(v) = self {
@@ -1002,7 +1005,7 @@ impl Renewable {
     }
 
     /// Returns the base renewable data.
-    #[must_use]
+    #[must_use = "this only borrows the base renewable and has no side effects"]
     #[inline]
     pub fn as_base_renewable(&self) -> &BaseRenewable {
         match self {
