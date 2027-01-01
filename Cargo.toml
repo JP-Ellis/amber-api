@@ -73,7 +73,7 @@ tracing   = { version = "0.1", default-features = false, features = [
 ], optional = true }
 
 [dev-dependencies]
-anyhow            = "=1.0.105"
+anyhow            = "=1.0.106"
 insta             = "=1.49.0"
 jiff              = { version = "=1.2.0", default-features = false, features = [
   "alloc",
