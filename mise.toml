@@ -17,7 +17,7 @@ RUSTC_BOOTSTRAP = "1"  # rust-lang/rust-analyzer#17149
 [tools]
 # Keep in sync with rust-toolchain.toml: mise provisions the toolchain, while
 # rust-toolchain.toml is what rustup (and CI) consult.
-"core:rust" = { version = "1.100", components = "rustfmt,clippy" }
+"core:rust" = { version = "1.101", components = "rustfmt,clippy" }
 
 # Binstall ensures fast installs of cargo binaries
 "aqua:cargo-bins/cargo-binstall" = "1"
